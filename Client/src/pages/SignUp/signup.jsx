@@ -2,7 +2,7 @@ import React from 'react'
 import { useState} from 'react';
 import {Link} from 'react-router-dom'
 import { signupUser } from '../../apicalls/auth';
- 
+import { Toaster, toast } from 'react-hot-toast';
 
 const Signup = () => {
 
@@ -20,14 +20,13 @@ const Signup = () => {
       response = await signupUser(user);
       if(response.success){
         console.log(response);
-        alert(response.message);
+        toast.success(response.message);
       }
       else{
-          alert(response.message);
+          toast.error(response.message);
       }
     } catch (error) {
-      console.log("SignUp Failed: ", error);
-      alert("Something went wrong.Please Try Again.")
+      toast.error(error);
     }
   }
 

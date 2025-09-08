@@ -17,7 +17,7 @@ const Login = () => {
     try {
       response = await loginUser(user);
       if(response.success){
-        toast.success('User Logged in Succesfull!!');
+        toast.success(response.message);
         //console.log(response.token);
         //console.log(response.data.password);
         localStorage.setItem('token', response.token);
