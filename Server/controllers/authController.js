@@ -11,7 +11,7 @@ router.post('/signup',async (req, res)=>{
         const user  = await User.findOne({email : req.body.email});
 
         if(user){
-            return res.status(400).send({
+            return res.send({
                 message : "User Already Exists",
                 success : false
             })
@@ -33,7 +33,7 @@ router.post('/signup',async (req, res)=>{
         await newUser.save();  // Saving user to database
 
 
-        res.status(201).send({
+        res.send({
             message : 'User Created Succesfully',
             success : true
         })
@@ -60,7 +60,7 @@ router.post('/login',async (req, res)=>{
         //2. If Email exists and check if Password is correct or not
         const isValid = await bcrypt.compare(req.body.password, user.password);
         if(!isValid){
-            return res.status(400).send({
+            return res.send({
                 message : "Incorrect Password",
                 success : false
             });
