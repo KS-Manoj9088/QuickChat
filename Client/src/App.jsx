@@ -11,6 +11,7 @@ import Login from './pages/Login/login'
 function App() {
   return (
     <>
+    
       <BrowserRouter>
       <Routes>
         <Route path='/' element={<Home />} />
